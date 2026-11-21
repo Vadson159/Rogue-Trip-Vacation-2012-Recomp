@@ -6,6 +6,11 @@ Rogue Trip: Vacation 2012 Recompiled across ALL regions:
 
 Compiles all 28 overlays with GCC (--compiler gcc --cps) into the unified
 SLUS-00643 cache namespace used by Rogue_Trip_Recompiled.exe.
+
+--extra-captures adds runtime overlay captures of BIOS kernel RAM (below
+0x80010000), such as the overlay_captures.json the runtime writes beside the
+executable. With the bundled OpenBIOS these shards make kernel calls native from
+the first launch instead of waiting for the runtime's TinyCC autocompile.
 """
 
 from __future__ import annotations
@@ -239,6 +244,35 @@ def build_region_records(
     return records
 
 
+KERNEL_RAM_END = 0x80010000
+
+
+def load_kernel_captures(paths: list[Path]) -> list[dict]:
+    """Return BIOS kernel-RAM captures from runtime capture stores, deduplicated."""
+    out: list[dict] = []
+    seen: set[tuple[int, str]] = set()
+    for path in paths:
+        if not path.is_file():
+            print(f"[extra] {path} not found, skipped")
+            continue
+        caps = json.loads(path.read_text(encoding="utf-8"))
+        kept = 0
+        for cap in caps if isinstance(caps, list) else []:
+            load = int(str(cap.get("load_addr", "0")), 0)
+            if load >= KERNEL_RAM_END or (load + int(cap.get("size", 0))) > KERNEL_RAM_END:
+                continue
+            key = (load, cap.get("bytes_b64", ""))
+            if key in seen:
+                continue
+            seen.add(key)
+            cap = dict(cap)
+            cap.setdefault("producer_name", f"kernel:{path.name}@0x{load:08X}")
+            out.append(cap)
+            kept += 1
+        print(f"[extra] {path}: {kept} kernel-RAM capture(s) added")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--force", action="store_true", help="Force rebuild of all cached shards")
@@ -246,6 +280,8 @@ def main() -> int:
     ap.add_argument("--us-disc", type=Path)
     ap.add_argument("--europe-disc", type=Path)
     ap.add_argument("--build-dir", type=Path, default=REPO / "build-release")
+    ap.add_argument("--extra-captures", type=Path, action="append", default=[],
+                    help="Runtime overlay capture store; only BIOS kernel-RAM captures are used")
     args = ap.parse_args()
 
     tc_dir = Path(os.environ.get("PSXRECOMP_TOOLCHAIN_DIR", str(REPO.parent / "tools" / "cmake-clang-v1" / "latest")))
@@ -298,6 +334,8 @@ def main() -> int:
                 tmp_dir / "eu",
             )
         )
+
+    records.extend(load_kernel_captures(args.extra_captures))
 
     out_captures.write_text(json.dumps(records, indent=2), encoding="utf-8")
     print(f"\nWrote {len(records)} overlay capture recipes -> {out_captures}")

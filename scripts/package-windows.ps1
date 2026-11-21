@@ -145,7 +145,7 @@ $Manifest = [ordered]@{
         directories   = $CacheDirs
         bytes         = ($CacheFiles | Measure-Object Length -Sum).Sum
     }
-    file_count        = $Files.Count + 1
+    file_count        = $Files.Count + 2
     total_bytes       = $TotalBytes
 }
 Write-Utf8NoBom (Join-Path $Stage "package-manifest.json") ($Manifest | ConvertTo-Json -Depth 5)

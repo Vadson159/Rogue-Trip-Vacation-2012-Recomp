@@ -205,7 +205,11 @@ strict = true
     Copy-Item -Force "psxrecomp\bios\SCPH1001.toml", "psxrecomp\bios\OpenBIOS.toml" -Destination (Join-Path $TkDir "bios")
 
     # Compile and stage the AOT overlay cache for this build.
-    & $PyExe scripts/build_overlay_cache.py --us-disc $UsDisc --europe-disc $EuropeDisc --build-dir $OutFullDir --jobs $Jobs
+    # Kernel-RAM captures recorded by earlier runs of this build are compiled too.
+    $CacheArgs = @("--us-disc", $UsDisc, "--europe-disc", $EuropeDisc, "--build-dir", $OutFullDir, "--jobs", $Jobs)
+    $RuntimeCaptures = Join-Path $OutFullDir "overlay_captures.json"
+    if (Test-Path -LiteralPath $RuntimeCaptures) { $CacheArgs += @("--extra-captures", $RuntimeCaptures) }
+    & $PyExe scripts/build_overlay_cache.py @CacheArgs
     if ($LASTEXITCODE -ne 0) { throw "Overlay AOT cache build failed" }
 
     $FinalExe = Join-Path $OutFullDir "Rogue_Trip_Recompiled.exe"

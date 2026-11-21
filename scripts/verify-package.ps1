@@ -68,7 +68,8 @@ function Save-WindowShot($Process, [string]$Path) {
 }
 
 # Game EXE text segment shared by both backends (load 0x800EFA20, size 0xD4000).
-$TextLo = 0x800EFA20; $TextHi = 0x801C3A20
+# Hex literals above 0x7FFFFFFF are negative Int32 in Windows PowerShell 5.1.
+$TextLo = [Convert]::ToUInt32("800EFA20", 16); $TextHi = [Convert]::ToUInt32("801C3A20", 16)
 New-Item -ItemType Directory -Force $WorkRoot | Out-Null
 $SysPath = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\Wbem"
 
