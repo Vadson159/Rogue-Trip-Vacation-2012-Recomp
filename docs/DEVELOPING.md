@@ -2,7 +2,8 @@
 
 ## Windows x64
 
-1. Install Git for Windows, PowerShell 7 and Python 3.11 or later. Clone with
+1. Install Git for Windows and Python 3.11 or later. The scripts run in PowerShell 7
+   or Windows PowerShell 5.1. Clone with
    `--recurse-submodules` and `core.autocrlf=false` for Git Bash compatibility.
 2. Extract the Windows x64 cmake-clang-v1 pack from the
    [RetComM 1.0.14 release](https://github.com/TechnicallyComputers/retcomm-toolchains/releases/tag/v1.0.14).
@@ -29,6 +30,22 @@ runtime is written to `build-release` or `build-relwithdebinfo` depending on
 the build type. `-SetupHost` builds the setup launcher into `build-setup`.
 Add `-Jobs N` to adjust build concurrency.
 
+## Package a release
+
+```powershell
+.\scripts\package-windows.ps1
+.\scripts\verify-package.ps1 -Package dist\Rogue_Trip_Recompiled-0.1.0-win-x64 -Windowed
+```
+
+The package script stages the Release executable with its overlay DLL cache, the
+overlay toolchain fallback, OpenBIOS, assets, mods, licenses and a SHA-256
+manifest in `dist/`, then zips it. Use `-CacheDir` to package a cache built into
+a clean `--build-dir` by `scripts/build_overlay_cache.py`. The verify script
+starts the package with each disc variant using only Windows system directories
+on `PATH` and reports region, backend, cache inventory, frame rate and
+interpreter use. The package contains code generated from your discs, so keep
+it for personal use.
+
 ## What the build does
 
 - Applies [the PSXRecomp patch](../patches/psxrecomp-multi-region.patch) and
@@ -41,7 +58,8 @@ Add `-Jobs N` to adjust build concurrency.
   into one binary. [multi_region_dispatch.c](../multi_region_dispatch.c) selects
   the native dispatch table.
 - Reads the disc overlays locally and compiles the ahead-of-time cache for the
-  selected build. This is repeatable with `scripts/build_overlay_cache.py` and
+  selected build. BIOS kernel-RAM captures that earlier runs recorded in the build
+  directory's `overlay_captures.json` are compiled into the same cache. This is repeatable with `scripts/build_overlay_cache.py` and
   its `--us-disc`, `--europe-disc`, and `--build-dir` options.
 
 ## Inspect the analysis and reproduce tests

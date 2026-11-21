@@ -1,0 +1,151 @@
+{
+    "package":  "Rogue_Trip_Recompiled-0.1.0-win-x64",
+    "verified_utc":  "2026-11-21T17:39:30Z",
+    "mode":  "headless",
+    "seconds":  30,
+    "path":  "Windows system directories only",
+    "results":  [
+                    {
+                        "variant":  "FullRUS",
+                        "disc":  "Rogue Trip - Vacation 2012 (FullRUS).cue",
+                        "status":  "pass",
+                        "checks":  {
+                                       "still_running":  true,
+                                       "region":  true,
+                                       "backend":  true,
+                                       "overlay_cache":  true,
+                                       "frames_advance":  true,
+                                       "guest_in_game":  true
+                                   },
+                        "region_line":  "psxrecomp: disc region NTSC-U (serial SLUS-00643)",
+                        "backend_line":  "roguetrip: selected native backend SLUS_006.43 (US / FullRUS / Rus NTSC, entry=0x801549B0)",
+                        "overlay_dlls":  100,
+                        "frame_count":  5384,
+                        "frames_per_second":  183.6,
+                        "game_store_pcs":  [
+                                               "0x8012DD6C",
+                                               "0x8012DE4C",
+                                               "0x8012DEC0",
+                                               "0x80155C14",
+                                               "0x8015884C",
+                                               "0x8015C2D0",
+                                               "0x8015D89C",
+                                               "0x8015D9F8",
+                                               "0x8015ED88",
+                                               "0x8015F118",
+                                               "0x8015F204",
+                                               "0x80162D70",
+                                               "0x801638C8",
+                                               "0x8016B700",
+                                               "0x8017F5A4"
+                                           ],
+                        "wedge_dumps":  [
+                                            {
+                                                "kind":  "spin_freeze",
+                                                "frame":  1075,
+                                                "current_func":  "0x000029CC",
+                                                "last_store_pc":  "0x8015F204"
+                                            }
+                                        ],
+                        "dirty_ram_insns":  12,
+                        "screenshots":  [
+
+                                        ],
+                        "exit_code":  null
+                    },
+                    {
+                        "variant":  "Rus",
+                        "disc":  "Rogue Trip - Vacation 2012 (Rus).cue",
+                        "status":  "pass",
+                        "checks":  {
+                                       "still_running":  true,
+                                       "region":  true,
+                                       "backend":  true,
+                                       "overlay_cache":  true,
+                                       "frames_advance":  true,
+                                       "guest_in_game":  true
+                                   },
+                        "region_line":  "psxrecomp: disc region NTSC-U (serial SLUS-00643)",
+                        "backend_line":  "roguetrip: selected native backend SLUS_006.43 (US / FullRUS / Rus NTSC, entry=0x801549B0)",
+                        "overlay_dlls":  100,
+                        "frame_count":  5737,
+                        "frames_per_second":  195.5,
+                        "game_store_pcs":  [
+                                               "0x8012DE4C",
+                                               "0x8012DEC0",
+                                               "0x80155CB0",
+                                               "0x8015884C",
+                                               "0x80159044",
+                                               "0x8015D9F8",
+                                               "0x8015ED88",
+                                               "0x8015F204",
+                                               "0x8015F6B4",
+                                               "0x801625F0",
+                                               "0x80162B74",
+                                               "0x80162D70",
+                                               "0x801638C8",
+                                               "0x8016B700",
+                                               "0x8016CB90",
+                                               "0x80172828"
+                                           ],
+                        "wedge_dumps":  [
+                                            {
+                                                "kind":  "spin_freeze",
+                                                "frame":  808,
+                                                "current_func":  "0x000029CC",
+                                                "last_store_pc":  "0x8015F204"
+                                            }
+                                        ],
+                        "dirty_ram_insns":  12,
+                        "screenshots":  [
+
+                                        ],
+                        "exit_code":  null
+                    },
+                    {
+                        "variant":  "Europe",
+                        "disc":  "Rogue Trip - Vacation 2012 (Europe).cue",
+                        "status":  "pass",
+                        "checks":  {
+                                       "still_running":  true,
+                                       "region":  true,
+                                       "backend":  true,
+                                       "overlay_cache":  true,
+                                       "frames_advance":  true,
+                                       "guest_in_game":  true
+                                   },
+                        "region_line":  "psxrecomp: disc region PAL (serial SLES-01417)",
+                        "backend_line":  "roguetrip: selected native backend SLES_014.17 (Europe PAL, entry=0x801547B4)",
+                        "overlay_dlls":  100,
+                        "frame_count":  5375,
+                        "frames_per_second":  174.4,
+                        "game_store_pcs":  [
+                                               "0x8012DBB4",
+                                               "0x8012DC28",
+                                               "0x80155A18",
+                                               "0x80155A90",
+                                               "0x80156438",
+                                               "0x80158650",
+                                               "0x801591BC",
+                                               "0x8015D7FC",
+                                               "0x8015EB8C",
+                                               "0x8015EEC4",
+                                               "0x8015EF1C",
+                                               "0x8015F008"
+                                           ],
+                        "wedge_dumps":  [
+                                            {
+                                                "kind":  "spin_freeze",
+                                                "frame":  1114,
+                                                "current_func":  "0x000029CC",
+                                                "last_store_pc":  "0x8015F008"
+                                            }
+                                        ],
+                        "dirty_ram_insns":  12,
+                        "screenshots":  [
+
+                                        ],
+                        "exit_code":  null
+                    }
+                ]
+}

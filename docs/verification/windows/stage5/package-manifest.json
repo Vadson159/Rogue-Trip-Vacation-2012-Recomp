@@ -1,0 +1,24 @@
+{
+    "name":  "Rogue_Trip_Recompiled-0.1.0-win-x64",
+    "version":  "0.1.0",
+    "source_commit":  "1c3ff176a24ddb4d7a95e95ccc9a6e87a0e4c1fd",
+    "source_dirty":  false,
+    "packaged_utc":  "2026-11-21T17:37:17Z",
+    "executable":  "Rogue_Trip_Recompiled.exe",
+    "executable_sha256":  "fe9186815da697d84a384a69614545c95168c458ba1630bffb5caed0889e8a21",
+    "executable_bytes":  38310400,
+    "backends":  [
+                     "SLUS-00643 (NTSC-U 60 Hz: FullRUS, Rus, USA)",
+                     "SLES-01417 (PAL 50 Hz: Europe)"
+                 ],
+    "overlay_cache":  {
+                          "dll_shards":  100,
+                          "range_indexes":  100,
+                          "directories":  [
+                                              "SLUS-00643/gcc/win-x64/cg10_58ae1b6f_gcc15c8ed0_f0"
+                                          ],
+                          "bytes":  42077319
+                      },
+    "file_count":  3752,
+    "total_bytes":  156644287
+}

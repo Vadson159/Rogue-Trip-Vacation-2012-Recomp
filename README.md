@@ -10,7 +10,7 @@ for coverage by disc variant.
 
 ## Windows
 
-Build from source on Windows x64 using PowerShell 7, Git for Windows, Python 3.11+
+Build from source on Windows x64 using PowerShell 7 or Windows PowerShell 5.1, Git for Windows, Python 3.11+
 and the cmake-clang-v1 toolchain. The unified build uses your own NTSC-U and PAL
 CUE/BIN dumps to generate code locally.
 

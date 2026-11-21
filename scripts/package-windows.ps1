@@ -11,7 +11,7 @@
 .EXAMPLE
     .\scripts\package-windows.ps1
     .\scripts\package-windows.ps1 -BuildDir build-release -NoZip
-    .\scripts\package-windows.ps1 -CacheDir D:ot-clean\cache
+    .\scripts\package-windows.ps1 -CacheDir D:\aot-clean\cache
 #>
 param(
     [string]$BuildDir = "build-release",
