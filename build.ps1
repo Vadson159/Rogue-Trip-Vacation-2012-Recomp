@@ -17,6 +17,12 @@ param(
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "env.ps1")
 
+# Windows PowerShell 5.1 has no utf8NoBOM encoding; write BOM-less UTF-8 directly.
+function Write-Utf8NoBom([string]$Path, [string]$Text) {
+    if (-not [IO.Path]::IsPathRooted($Path)) { $Path = Join-Path $RepoRoot $Path }
+    [IO.File]::WriteAllText($Path, $Text, (New-Object Text.UTF8Encoding $false))
+}
+
 $TcDir = $env:PSXRECOMP_TOOLCHAIN_DIR
 $CMakeExe = Join-Path $TcDir "bin/cmake.exe"
 $ClangC = (Join-Path $TcDir "bin/clang.exe") -replace '\\','/'
@@ -100,7 +106,7 @@ try {
 
     # Emit NTSC-U and PAL C shards from the selected discs.
     $RecompGame = Join-Path $RepoRoot "psxrecomp\recompiler\build\psxrecomp-game.exe"
-    Set-Content -Path "disc\emit_us.toml" -Encoding utf8NoBOM -Value @"
+    Write-Utf8NoBom "disc\emit_us.toml" @"
 [game]
 name = "Rogue Trip - Vacation 2012 (US/RUS)"
 id = "SLUS-00643"
@@ -120,7 +126,7 @@ strict = true
     & $RecompGame --config "disc\emit_us.toml"
     if ($LASTEXITCODE -ne 0) { throw "SLUS_006.43 codegen failed" }
 
-    Set-Content -Path "disc\emit_eu.toml" -Encoding utf8NoBOM -Value @"
+    Write-Utf8NoBom "disc\emit_eu.toml" @"
 [game]
 name = "Rogue Trip - Vacation 2012 (Europe)"
 id = "SLES-01417"
@@ -170,7 +176,7 @@ strict = true
     if (Test-Path $StagedToml) {
         $rawToml = Get-Content -LiteralPath $StagedToml -Raw
         $fixedToml = $rawToml -replace '"\.\./_game_files/', '"../../_game_files/'
-        Set-Content -LiteralPath $StagedToml -Value $fixedToml -Encoding utf8NoBOM -NoNewline
+        Write-Utf8NoBom $StagedToml $fixedToml
     }
 
     # Stage self-contained overlay_toolchain beside the exe (embedded Python + TinyCC + recompiler + headers)
