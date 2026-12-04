@@ -10,6 +10,17 @@ for coverage by disc variant.
 
 ## Windows
 
+### Setup package (recommended)
+
+Download `RogueTripRecomp-0.2.0-windows-x64-setup.zip` from
+[GitHub Releases](https://github.com/Vadson159/Rogue-Trip-Vacation-2012-Recomp/releases),
+extract it, and run `Rogue_Trip_Recompiled.exe` (requires Python 3.11+ on `PATH`).
+Drop your own `.cue` or Track 01 `.bin` into the launcher and complete **Generate & rebuild**
+once, then click **PLAY**. No disc image, retail BIOS, or compiled game code is included;
+OpenBIOS is bundled.
+
+### Build from source (unified NTSC-U + PAL)
+
 Build from source on Windows x64 using PowerShell 7 or Windows PowerShell 5.1, Git for Windows, Python 3.11+
 and the cmake-clang-v1 toolchain. The unified build uses your own NTSC-U and PAL
 CUE/BIN dumps to generate code locally.

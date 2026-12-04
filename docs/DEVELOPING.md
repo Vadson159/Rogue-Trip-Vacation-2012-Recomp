@@ -32,6 +32,22 @@ Add `-Jobs N` to adjust build concurrency.
 
 ## Package a release
 
+### Clean Windows Setup Host ZIP (redistributable, no game code)
+
+```powershell
+.\build.ps1 -SetupHost
+.\scripts\package-windows-setup.ps1
+```
+
+This builds the game-free Setup Host launcher into `build-setup/` and packages
+it with the Windows recompiler emitters (`psxrecomp-game.exe`,
+`psxrecomp-bios.exe`), OpenBIOS, assets, bundled mods, seeds, patches, and
+project sources into `dist/RogueTripRecomp-<version>-windows-x64-setup.zip`.
+Built-in audit gates reject game-linked symbols, non-system host DLL imports,
+generated C trees, disc images, and retail BIOS dumps.
+
+### Local pre-built Windows package (personal use only)
+
 ```powershell
 .\scripts\package-windows.ps1
 .\scripts\verify-package.ps1 -Package dist\Rogue_Trip_Recompiled-0.1.0-win-x64 -Windowed

@@ -85,14 +85,17 @@ try {
     }
 
     if ($SetupHost) {
-        Write-Host "[build] Building standalone Windows Setup Host (build-setup)..." -ForegroundColor Yellow
+        $Version = (Get-Content -Raw VERSION).Trim()
+        Write-Host "[build] Building standalone Windows Setup Host (build-setup, version $Version)..." -ForegroundColor Yellow
         & $CMakeExe -S . -B build-setup -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER="$ClangC" `
             -DCMAKE_CXX_COMPILER="$ClangCXX" `
             -DPSXRECOMP_FORCE_SETUP_HOST=ON `
             -DPSXRECOMP_ALLOW_NO_BIOS=ON `
             -DPSX_SETUP_WIZARD=ON `
-            -DPSX_DEBUG_TOOLS=OFF
+            -DPSX_DEBUG_TOOLS=OFF `
+            -DPSX_STATIC_RUNTIME=ON `
+            "-DPSX_GAME_VERSION=$Version"
         if ($LASTEXITCODE -ne 0) { throw "Setup-host configure failed" }
         & $CMakeExe --build build-setup --target psx-runtime -j $Jobs
         if ($LASTEXITCODE -ne 0) { throw "Setup-host build failed" }
